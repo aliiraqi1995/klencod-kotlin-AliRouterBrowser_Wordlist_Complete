@@ -22,7 +22,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
             android:src="@android:drawable/ic_media_next"
-            app:tint="?attr/colorOnPrimary" />
+            android:tint="?attr/colorOnPrimary" />
 
         <AutoCompleteTextView
             android:id="@+id/etUrl"
@@ -111,7 +111,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@android:drawable/ic_menu_share"
-                app:tint="?attr/colorOnPrimary" />
+                android:tint="?attr/colorOnPrimary" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -166,7 +166,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@android:drawable/ic_menu_sort_alphabetically"
-                app:tint="?attr/colorOnPrimary" />
+                android:tint="?attr/colorOnPrimary" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -191,7 +191,7 @@
                 android:layout_width="22dp"
                 android:layout_height="22dp"
                 android:src="@android:drawable/ic_menu_manage"
-                app:tint="?attr/colorOnPrimary" />
+                android:tint="?attr/colorOnPrimary" />
 
             <TextView
                 android:layout_width="wrap_content"

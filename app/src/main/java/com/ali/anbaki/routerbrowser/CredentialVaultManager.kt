@@ -4,7 +4,6 @@ import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.view.LayoutInflater
 import android.webkit.WebView
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -174,8 +173,7 @@ class CredentialVaultManager(
 
         val labels = items.map { c ->
             val uPart = if (c.username.isNotBlank()) "المستخدم: ${c.username} | " else ""
-            "${c.label}
-${uPart}الرمز: ${c.password}"
+            "${c.label}\n${uPart}الرمز: ${c.password}"
         }.toTypedArray()
 
         AlertDialog.Builder(context)

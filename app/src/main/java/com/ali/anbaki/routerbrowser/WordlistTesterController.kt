@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.text.InputType
 import android.view.View
 import android.webkit.WebView
 import android.widget.Button
@@ -68,7 +69,7 @@ class WordlistTesterController(
         return try {
             activity.contentResolver.openInputStream(uri)?.use { stream ->
                 BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).useLines { seq ->
-                    seq.map { it.trimEnd('') }
+                    seq.map { it.trimEnd('\r') }
                         .filter { it.isNotEmpty() }
                         .distinct()
                         .toList()
@@ -137,8 +138,8 @@ class WordlistTesterController(
         tvPassFileInfo = passInfo
 
         val etDelay = EditText(activity).apply {
-            hint = "مهلة الانتظار بالمللي ثانية (مثال: 2000)"
-            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+            hint = "مهلة الانتظار بالمللي ثانية (مثال: 2200)"
+            inputType = InputType.TYPE_CLASS_NUMBER
             setText("2200")
         }
 
@@ -238,13 +239,12 @@ class WordlistTesterController(
                 updateBanner("لم يتم العثور على حقول تسجيل دخول — انتظار...")
             }
 
-            // Wait enough time for older router interfaces (such as legacy TP-Link / frames / slow MCU) to respond
             handler.postDelayed({
                 if (stopRequested) {
                     stopTest("تم إيقاف الاختبار")
                     return@postDelayed
                 }
-                verifyLoginSuccess(currentWv, startUrl, username, password) { isSuccess ->
+                verifyLoginSuccess(currentWv, startUrl) { isSuccess ->
                     if (isSuccess) {
                         val pageUrl = currentWv.url ?: startUrl
                         vaultManager.upsertCredential("", pageUrl, username, password)
@@ -265,11 +265,6 @@ class WordlistTesterController(
         }
     }
 
-    /**
-     * Searches both main document and frames/iframes, sets values with full DOM events
-     * (focus, input, change, keydown, blur) so legacy router scripts & validators react properly,
-     * and clicks/submits the login control.
-     */
     private fun injectAndTriggerLogin(
         webView: WebView,
         isDualFields: Boolean,
@@ -277,8 +272,8 @@ class WordlistTesterController(
         password: String,
         onDone: (String) -> Unit
     ) {
-        val eu = username.replace("\", "\\").replace("'", "\'")
-        val ep = password.replace("\", "\\").replace("'", "\'")
+        val eu = username.replace("\\", "\\\\").replace("'", "\\'")
+        val ep = password.replace("\\", "\\\\").replace("'", "\\'")
         val dualFlag = if (isDualFields) "true" else "false"
 
         val js = """
@@ -398,16 +393,9 @@ class WordlistTesterController(
         }
     }
 
-    /**
-     * Confirms login success by checking if password fields disappeared AND
-     * no error message ("incorrect", "wrong", "invalid", "error", "fail") is visible,
-     * OR URL changed away from login page while password input is no longer shown.
-     */
     private fun verifyLoginSuccess(
         webView: WebView,
         startUrl: String,
-        username: String,
-        password: String,
         onResult: (Boolean) -> Unit
     ) {
         val currentUrl = webView.url ?: ""
@@ -452,11 +440,7 @@ class WordlistTesterController(
         webView.evaluateJavascript(js) { res ->
             val state = res?.trim('"') ?: "STILL_LOGIN"
             val succeeded = state == "SUCCESS" || (urlChanged && state == "SUCCESS")
-            if (succeeded) {
-                onResult(true)
-            } else {
-                onResult(false)
-            }
+            onResult(succeeded)
         }
     }
 

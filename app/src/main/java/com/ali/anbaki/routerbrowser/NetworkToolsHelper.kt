@@ -6,6 +6,7 @@ import android.net.ConnectivityManager
 import android.net.LinkAddress
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiManager
+import android.os.Handler
 import android.widget.Toast
 import java.net.Inet4Address
 import java.net.InetAddress
@@ -66,12 +67,9 @@ object NetworkToolsHelper {
         val gatewayIp = getCurrentGatewayIp(context) ?: "غير متوفر"
         val dnsList = lp?.dnsServers?.joinToString(", ") { it.hostAddress ?: "" } ?: "غير متوفر"
 
-        val info = "نوع الاتصال: $transport
-" +
-            "عنوان IP المحلي: $localIp
-" +
-            "البوابة الافتراضية (Gateway): $gatewayIp
-" +
+        val info = "نوع الاتصال: $transport\n" +
+            "عنوان IP المحلي: $localIp\n" +
+            "البوابة الافتراضية (Gateway): $gatewayIp\n" +
             "خوادم DNS: $dnsList"
 
         val builder = AlertDialog.Builder(context)
@@ -114,7 +112,7 @@ object NetworkToolsHelper {
                 "تعذر الوصول إلى $host: ${e.message}"
             }
 
-            android.os.Handler(context.mainLooper).post {
+            Handler(context.mainLooper).post {
                 Toast.makeText(context, resultText, Toast.LENGTH_LONG).show()
             }
         }.start()

@@ -347,11 +347,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showAboutDeveloperDialog() {
-        val message = "تم بناء هذا التطبيق بواسطة:
-" +
-            "علي زيد العنبكي
-
-" +
+        val message = "تم بناء هذا التطبيق بواسطة:\n" +
+            "علي زيد العنبكي\n\n" +
             "تطبيق متخصص وسريع للدخول إلى إعدادات الراوترات، أجهزة البث والاستقبال (Ubiquiti)، مقويات الإشارة (Extender)، وأجهزة الشبكات اللاسلكية وإدارتها بسهولة وباللغة العربية."
 
         AlertDialog.Builder(this)
@@ -429,8 +426,7 @@ class MainActivity : AppCompatActivity() {
     private fun showDevicesCatalogDialog() {
         val devices = getDevicesList()
         val labels = devices.map { d ->
-            "[" + d.category + "] " + d.name + "
-" + d.url
+            "[" + d.category + "] " + d.name + "\n" + d.url
         }.toTypedArray()
 
         AlertDialog.Builder(this)
@@ -501,8 +497,7 @@ class MainActivity : AppCompatActivity() {
         val labels = tabs.mapIndexed { idx, wv ->
             val activeMark = if (idx == activeTabIndex) "✓ " else ""
             val title = wv.title?.takeIf { it.isNotBlank() } ?: (wv.url ?: "صفحة ${idx + 1}")
-            activeMark + title + "
-" + (wv.url ?: "")
+            activeMark + title + "\n" + (wv.url ?: "")
         }.toTypedArray()
 
         AlertDialog.Builder(this)
@@ -693,8 +688,7 @@ class MainActivity : AppCompatActivity() {
             val obj = arr.optJSONObject(idx)
             val t = obj?.optString("title", "") ?: ""
             val u = obj?.optString("url", "") ?: ""
-            t + "
-" + u
+            t + "\n" + u
         }
 
         AlertDialog.Builder(this)

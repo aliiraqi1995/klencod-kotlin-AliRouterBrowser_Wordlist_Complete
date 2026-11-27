@@ -42,8 +42,8 @@ object ArabicPageTranslator {
         )
 
         val entriesJs = dict.entries.joinToString(",") { (k, v) ->
-            val ek = k.replace("\", "\\").replace("'", "\'")
-            val ev = v.replace("\", "\\").replace("'", "\'")
+            val ek = k.replace("\\", "\\\\").replace("'", "\\'")
+            val ev = v.replace("\\", "\\\\").replace("'", "\\'")
             "'$ek':'$ev'"
         }
 
